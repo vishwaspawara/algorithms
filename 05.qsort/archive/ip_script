@@ -1,0 +1,2 @@
+
+rand -N $1 | awk '{printf $0","}'|sed 's/^/#define len $1\nu32 mem\[$1\] = {/g'| sed 's/,$/};/g' > input 

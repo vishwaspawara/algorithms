@@ -1,0 +1,13 @@
+-- there are n rabits numbered 0 to (n-1) at random position. you can only perform flip operation where i to (j-1) block is flipped. divice a alogorith such that every i'th index will have i'th rabit.
+
+
+sbr dancerabit( a : & var [u32] )
+	decl var m : usize = 0;
+	while m != a.length() do
+		if m == a[m]
+			m = m + 1;
+		elif m != a[m]
+			flip(a, m, a[m]+1)
+		fi
+	od
+rbs

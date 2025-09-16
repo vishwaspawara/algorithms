@@ -1,0 +1,30 @@
+aggr Node
+	val:u32,
+	nxt:usize
+rgga
+
+aggr List
+	nodes:DArray<Node>,
+	head:usize
+rgga
+
+sbr parts(t:&var List, k:u32)
+	decl var i = t.head;
+	decl var j = i;
+	decl var seenxt = t.nodes[t.head].nxt;
+	decl var itr = seenxt;
+
+	while (itr != t.head) do
+		seenxt = t.nodes[itr].nxt;
+		if (t.nodes[itr].val >= k)
+			t.nodes[j].nxt = itr;
+			j = itr;
+		elif (t.nodes[itr].val < k)
+			t.nodes[itr].nxt = i;
+			i = itr;
+		fi
+		itr = seenxt;
+	od 
+	t.nodes[j].nxt = i;
+	t.head = i;
+rbs

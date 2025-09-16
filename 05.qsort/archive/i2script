@@ -1,0 +1,2 @@
+
+rand -N $1| sed 's/ /,/g'|sed 's/^/#define len $1\nu32 mem\[$1\] = {/g'| sed 's/$/};/g' > input 
